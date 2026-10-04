@@ -23,7 +23,8 @@ In the Docker volume, in the database file `/data/hdpantry.db`:
 - your username and your password – the password only as a salted hash (scrypt), never readable,
 - the interface language,
 - your containers: the code on each one exactly as it was scanned (or as you typed it) and its size if the code names one,
-- what is in them: name, optional note and amount, where it is stored, best before, fill level – and what was in them before, so a container can show its history. Marking something as eaten keeps it in that history; deleting a container in the settings removes it for good,
+- what is in them: name, kind of food and symbol, optional note and amount, where it is stored, best before, fill level – and what was in them before, so a container can show its history. Marking something as eaten keeps it in that history; deleting a container in the settings removes it for good,
+- what you corrected: the kind of food and symbol you chose for a name, so it is suggested that way next time,
 - one entry for every browser you are logged in with (see below).
 
 Codes are read on your device: the camera picture and photos of codes never leave your browser, only the text of a code is sent to your hdpantry. If a code contains a web address, hdpantry stores and shows it as text and never opens it.

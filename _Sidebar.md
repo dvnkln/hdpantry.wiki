@@ -7,6 +7,7 @@
 
 **Your data**
 
+- [[Shelf life guide values]]
 - [[Privacy and security]]
 
 **Help**

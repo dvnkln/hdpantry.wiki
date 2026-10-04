@@ -10,6 +10,7 @@ New here? Start with **[[Installation]]**.
 | --- | --- |
 | 🐳 **[[Installation]]** | Docker Compose and the `.env` file |
 | 🔐 **[[HTTPS]]** | Reverse proxy, the `ORIGIN` setting, and why the camera needs it |
+| 📅 **[[Shelf life guide values]]** | What the suggested dates are worth and where they come from |
 | 🛡️ **[[Privacy and security]]** | What stays on your server and how your data is stored |
 | 🔑 **[[Reset your password]]** | When you forgot your password or username |
 | 💻 **[[Development]]** | Running hdpantry from source |
