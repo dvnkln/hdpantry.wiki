@@ -8,6 +8,8 @@
 **Your data**
 
 - [[Shelf life guide values]]
+- [[Export and import]]
+- [[Backups and restore]]
 - [[Privacy and security]]
 
 **Help**

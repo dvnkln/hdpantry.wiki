@@ -41,4 +41,4 @@ Codes are read on your device: the camera picture and photos of codes never leav
 
 - **Use HTTPS** – without it your password and the cookie travel unencrypted through your network. See [[HTTPS]].
 - **Keep `SECRET` secret** and do not change it without need: changing it logs out all devices.
-- **Back up the volume** if the data matters to you. A built-in export will come later.
+- **Keep a backup** if the data matters to you: switch on the automatic backups (see [[Backups and restore]]) or download an export from time to time (see [[Export and import]]).

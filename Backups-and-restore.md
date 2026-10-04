@@ -1,0 +1,49 @@
+All data is in one SQLite database inside the volume (`/data/hdpantry.db`): your stock, your account and your settings.
+
+There are two ways to keep a copy, and they do different things:
+
+| | Contains | Restored |
+| --- | --- | --- |
+| **Backup** (this page) | Everything: stock, account, settings | On the server, with the commands below |
+| **[[Export and import]]** | Only the stock, as a readable file | In the app, with a few taps |
+
+## Scheduled backups in the app
+
+Under **Settings → Maintenance** hdpantry can back up its database on a schedule. This is **off by default**.
+
+- **Back up on a schedule** switches it on.
+- **How often:** daily, weekly (on a day of your choice) or monthly (on the first), at the time you set. The time follows the `TZ` setting in `.env`.
+- **Keep:** how many backups stay. Older ones are deleted automatically.
+- **Back up now** makes a backup right away – also while the schedule is off.
+
+The copies are stored in `/data/backups` inside the volume, named like `hdpantry-2026-09-27_030000.db`. On the same page you can download or delete each one. If the server was off at the planned time, the backup is made shortly after the next start.
+
+> A backup inside the volume does not help when the volume itself is lost. Download a copy from time to time, or include the volume in the backup of your server.
+
+A backup file contains the scrambled form of your password (never the password itself) and your logins. Keep it as private as the server.
+
+## Backing up the whole volume
+
+That works as well – but copy it **while the container is stopped**, or always copy the three files `hdpantry.db`, `hdpantry.db-wal` and `hdpantry.db-shm` together. hdpantry keeps recent changes in the `-wal` file for a moment; a copy of only `hdpantry.db` taken while the app is running may be incomplete. The backups made by the app do not have this problem.
+
+## Restoring a backup
+
+Restoring happens on the server, not in the app:
+
+```bash
+docker compose stop
+
+# Volume name: see `docker volume ls` (ends with hdpantry-data).
+# Backup from the volume: /data/backups/<file>
+# Downloaded backup in the current folder: /in/<file>
+docker run --rm -v <volume name>:/data -v "$PWD":/in alpine sh -c '
+  cp /data/backups/hdpantry-2026-09-27_030000.db /data/hdpantry.db &&
+  rm -f /data/hdpantry.db-wal /data/hdpantry.db-shm &&
+  chown 1000:1000 /data/hdpantry.db'
+
+docker compose start
+```
+
+What the three lines do: put the backup in place of the database, remove the leftover helper files of the old database, and give the file to the user the app runs as.
+
+Afterwards everything is as it was when the backup was made – including username and password of that time.
