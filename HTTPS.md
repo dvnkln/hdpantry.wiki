@@ -7,6 +7,7 @@ hdpantry itself speaks plain HTTP and expects a **reverse proxy** in front of it
 1. Point the proxy at the container (e.g. `http://<server>:3001`).
 2. Put the HTTPS address into `ORIGIN` in your `.env`, e.g. `ORIGIN=https://pantry.example.com`.
 3. Restart: run the `docker compose … up -d` command from [[Installation]] again.
+4. Open hdpantry through the proxy and confirm the proxy under **Settings → Connection** (see below). The same page shows whether your connection is encrypted and which addresses are allowed.
 
 The proxy has to pass the original host name on to hdpantry (the `Host` header). Nginx Proxy Manager, Caddy and Traefik do this by default; plain nginx needs `proxy_set_header Host $http_host;` next to `proxy_pass`.
 
@@ -20,8 +21,67 @@ ORIGIN=https://pantry.example.com,http://192.168.1.50:3001
 
 If the address in the browser is not in this list, logging in and every form fail with a 403 error.
 
-## Wrong passwords behind a reverse proxy
+## Confirming the reverse proxy
 
-After several wrong passwords, hdpantry blocks the address they came from for a while (see [[Privacy and security]]). Behind a reverse proxy every request reaches hdpantry from the proxy, so for now all visitors count as one address: a stranger guessing passwords would block you as well, for up to 15 minutes at a time.
+After several wrong passwords, hdpantry blocks the address they came from for a while (see [[Privacy and security]]). Behind a reverse proxy every request reaches hdpantry from the proxy, so all visitors look like one and the same address: a stranger guessing passwords would block you as well.
 
-Telling visitors apart needs hdpantry to trust what the proxy passes along. The setting for that will arrive with the settings page; until then nothing breaks, the block is just less precise.
+The proxy passes the visitor's real address along (header `X-Forwarded-For` – Nginx Proxy Manager, Caddy and Traefik do this by default). Anybody could send such a header, though, so hdpantry only believes it once the proxy is confirmed. Someone who opens hdpantry directly, past the proxy, cannot pretend to be somebody else – the port of the container does not have to be closed for this.
+
+**Settings → Connection** shows how your request arrived and offers the way that works in your set-up:
+
+- **Reverse proxy not confirmed, with a button:** press **Confirm reverse proxy**. hdpantry then trusts requests coming from the proxy's address. If the proxy runs in a container, its address can change when it is recreated – enter the range of its Docker network under _Advanced_ instead (e.g. `172.18.0.0/16`).
+- **Reverse proxy not confirmed, with three numbered steps:** in some set-ups Docker forwards all connections itself, and every request seems to come from the same address (rootless Docker, a proxy on the Docker host itself, IPv6). The proxy then proves itself with a key: create the key, add the line shown there to your proxy, reload the page.
+
+Nothing breaks without this step: login works either way, only the block after wrong passwords is less precise.
+
+### Where the key line goes
+
+The page shows the line with your key filled in (hidden as dots until you press the eye; _Copy_ always copies the real line).
+
+**Nginx Proxy Manager**
+
+1. _Hosts → Proxy Hosts_, open your hdpantry host with _Edit_.
+2. Tab **Custom Locations** → **Add Location**.
+3. _Location_: `/` – and _Scheme_, _Forward Hostname / IP_ and _Forward Port_ exactly as on the _Details_ tab (yes, a second time).
+4. Press the **gear button next to the Location field** and paste the line:
+
+   ```nginx
+   proxy_set_header X-Hdpantry-Proxy-Key "<key>";
+   ```
+
+5. **Save**.
+
+The host's own settings box (the gear at the top right of the tabs, called _Advanced_ in older versions) does **not** work for this line: Nginx Proxy Manager ignores it there without a warning.
+
+**Caddy** – inside the `reverse_proxy` block of your Caddyfile:
+
+```
+pantry.example.com {
+	reverse_proxy 192.168.1.50:3001 {
+		header_up X-Hdpantry-Proxy-Key "<key>"
+	}
+}
+```
+
+**Traefik** – two more labels on the hdpantry container (use the name of your own router instead of `hdpantry`):
+
+```yaml
+labels:
+  - traefik.http.middlewares.hdpantry-key.headers.customrequestheaders.X-Hdpantry-Proxy-Key=<key>
+  - traefik.http.routers.hdpantry.middlewares=hdpantry-key
+```
+
+**nginx** – inside the `location` block that has `proxy_pass`:
+
+```nginx
+location / {
+	proxy_pass http://192.168.1.50:3001;
+	proxy_set_header Host $http_host;
+	proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+	proxy_set_header X-Hdpantry-Proxy-Key "<key>";
+}
+```
+
+Then reload the Connection page through the proxy: it should say **Reverse proxy confirmed** and name the address of your own device or internet connection. Treat the key like a password; _New key_ replaces it (the proxy then needs the new line).
+
+With several proxies in a row (for example Cloudflare in front of your own proxy), also enter the outer ones under _Advanced_, so hdpantry skips them when reading the visitor's address.
