@@ -1,6 +1,6 @@
 Welcome to the **hdpantry** documentation – a self-hosted pantry tracker for reusable vacuum containers and bags with a QR code.
 
-> 🚧 **Early development.** hdpantry cannot track anything yet; so far there is set-up, login and the container to run it in. These pages describe what exists today and grow with the app.
+> 🚧 **Early development.** hdpantry works, but there is no release and no published image yet – for now it is built from the source code, as described in [[Installation]].
 
 New here? Start with **[[Installation]]**.
 

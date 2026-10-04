@@ -41,7 +41,7 @@ Open the `ORIGIN` address. On the first start you choose the language and create
 
 ## 4. HTTPS
 
-The scanner will use the camera of your phone, and browsers only allow that over HTTPS. See [[HTTPS]].
+The scanner uses the camera of your phone, and browsers only allow that over HTTPS. The same goes for installing hdpantry as an app. See [[HTTPS]].
 
 ## Trouble?
 

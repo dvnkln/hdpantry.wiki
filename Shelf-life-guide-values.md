@@ -5,7 +5,7 @@ hdpantry suggests a best-before date for what you put into a container. This pag
 ## How a date is suggested
 
 1. From the name you type, hdpantry guesses the **kind of food** – "Provolone" is hard cheese, "Lachsfilet" raw fish, "Linsensuppe" a cooked dish. You can change it with one tap; hdpantry remembers your choice for that name.
-2. The kind of food decides which **places of storage** suit it: green is recommended, red not recommended, grey places cannot be chosen (raw fish in the pantry, for example). The best place is preselected.
+2. The kind of food decides which **places of storage** suit it: green is recommended, orange not recommended, and places with a dashed border cannot be chosen (raw fish in the pantry, for example). The best place is preselected.
 3. Kind of food, place and whether it is **vacuum-sealed** give a number of days, counted from the day the content went in.
 
 A date you type yourself always wins and stays as it is. Names hdpantry does not recognise get the kind "Other" and no date.

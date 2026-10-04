@@ -12,7 +12,9 @@ Nobody. There is no update check, nothing is looked up or reported anywhere, and
 
 ## What your browser loads
 
-Nothing from other servers. Pages, scripts, styles and icons come from your own hdpantry; the text uses the fonts already on your device. The library that reads QR codes is part of the app as well.
+Nothing from other servers. Pages, scripts, styles and icons come from your own hdpantry; the text uses the fonts already on your device, and the one font of the hdpantry lettering is part of the app. The library that reads QR codes is part of the app as well.
+
+The page **Settings → About** and a few hints in the settings contain links to this documentation and to the project on GitHub. They are ordinary links: nothing is fetched from there unless you tap one.
 
 hdpantry also tells the browser to refuse anything from elsewhere – scripts, images, fonts, connections – so this cannot change by accident. Other websites cannot embed hdpantry in a frame, and of the sensors of your device only the camera may be used, and only by hdpantry itself.
 
@@ -20,10 +22,10 @@ So that hdpantry starts faster and can be installed as an app, your browser keep
 
 ## What is stored
 
-In the Docker volume, in the database file `/data/hdpantry.db`:
+In the Docker volume, in the database file `/data/hdpantry.db` (and, if you switch them on, in copies of it under `/data/backups`, see [[Backups and restore]]):
 
 - your username and your password – the password only as a salted hash (scrypt), never readable,
-- the interface language,
+- your settings: language, colour scheme, style of the symbols, vibration when scanning, when something counts as “expires soon”, the backup schedule, and – if you use them – the addresses or the key of your reverse proxy,
 - your containers: the code on each one exactly as it was scanned (or as you typed it) and its size if the code names one,
 - what is in them: name, kind of food and symbol, optional note and amount, where it is stored, best before, fill level – and what was in them before, so a container can show its history. Marking something as eaten keeps it in that history; deleting a container in the settings removes it for good,
 - what you corrected: the kind of food and symbol you chose for a name, so it is suggested that way next time,
@@ -35,8 +37,8 @@ Codes are read on your device: the camera picture and photos of codes never leav
 
 - **Two cookies.** `hdpantry_theme` only remembers the colour scheme (`system`, `dark` or `light`) so the login page looks the same as the rest. `hdpantry_session` keeps you logged in. It holds a random token and nothing else; scripts cannot read it. The database only stores a fingerprint of the token, computed with your `SECRET`, so a copy of the database is not enough to log in.
 - You stay logged in for 30 days after your last visit. Logging out ends it right away.
-- hdpantry stores nothing else in your browser.
-- **Wrong passwords:** after 5 wrong passwords the address they came from is blocked for 1 minute, then for 5, then for 15 minutes each time. Each wrong password writes one line with that address to the container log (`docker logs`) – never the password or the username that was typed.
+- Apart from these cookies and the app's own files mentioned above, hdpantry stores nothing in your browser.
+- **Wrong passwords:** after 5 wrong passwords – at the login or when changing username or password in the settings – the address they came from is blocked for 1 minute, then for 5, then for 15 minutes each time. Each wrong password writes one line with that address to the container log (`docker logs`) – never the password or the username that was typed.
 - **Forms from other websites** are refused: hdpantry only accepts what comes from the addresses listed in `ORIGIN`.
 
 ## What you should do
