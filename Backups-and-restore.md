@@ -11,10 +11,10 @@ There are two ways to keep a copy, and they do different things:
 
 Under **Settings → Maintenance** hdpantry can back up its database on a schedule. This is **off by default**.
 
-- **Back up on a schedule** switches it on.
+- **Automatically on a schedule** switches it on.
 - **How often:** daily, weekly (on a day of your choice) or monthly (on the first), at the time you set. The time follows the `TZ` setting in `.env`.
-- **Keep:** how many backups stay. Older ones are deleted automatically.
-- **Back up now** makes a backup right away – also while the schedule is off.
+- **How many backups to keep:** older ones are deleted automatically.
+- **Run now** makes a backup right away – also while the schedule is off.
 
 The copies are stored in `/data/backups` inside the volume, named like `hdpantry-2026-09-27_030000.db`. On the same page you can download or delete each one. If the server was off at the planned time, the backup is made shortly after the next start.
 
