@@ -16,6 +16,8 @@ Nothing from other servers. Pages, scripts, styles and icons come from your own 
 
 hdpantry also tells the browser to refuse anything from elsewhere – scripts, images, fonts, connections – so this cannot change by accident. Other websites cannot embed hdpantry in a frame, and of the sensors of your device only the camera may be used, and only by hdpantry itself.
 
+So that hdpantry starts faster and can be installed as an app, your browser keeps a copy of its scripts, styles and symbols. Pages and your stock are never kept there – they always come from your server.
+
 ## What is stored
 
 In the Docker volume, in the database file `/data/hdpantry.db`:

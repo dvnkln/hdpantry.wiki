@@ -9,7 +9,7 @@ New here? Start with **[[Installation]]**.
 | | |
 | --- | --- |
 | 🐳 **[[Installation]]** | Docker Compose and the `.env` file |
-| 🔐 **[[HTTPS]]** | Reverse proxy, the `ORIGIN` setting, and why the camera needs it |
+| 🔐 **[[HTTPS]]** | Reverse proxy, the `ORIGIN` setting, why the camera needs it, and installing hdpantry as an app |
 | 📅 **[[Shelf life guide values]]** | What the suggested dates are worth and where they come from |
 | 📤 **[[Export and import]]** | Save your stock as a file and load it again |
 | 💾 **[[Backups and restore]]** | Automatic copies of the database and how to put one back |

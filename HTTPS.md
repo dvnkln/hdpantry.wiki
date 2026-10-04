@@ -85,3 +85,15 @@ location / {
 Then reload the Connection page through the proxy: it should say **Reverse proxy confirmed** and name the address of your own device or internet connection. Treat the key like a password; _New key_ replaces it (the proxy then needs the new line).
 
 With several proxies in a row (for example Cloudflare in front of your own proxy), also enter the outer ones under _Advanced_, so hdpantry skips them when reading the visitor's address.
+
+## Installing as an app
+
+hdpantry can be added to your home screen and then opens full screen with its own icon.
+
+- **Android (Chrome, Edge):** menu → _Install app_ / _Add to Home screen_. Long-pressing the icon afterwards offers **Scan** as a shortcut.
+- **iPhone, iPad (Safari):** _Share_ → _Add to Home Screen_
+- **Computer (Chrome, Edge):** install icon in the address bar
+
+Browsers only install web apps from **HTTPS** addresses. On plain `http://` Safari still adds hdpantry to the home screen; Chrome only creates a bookmark.
+
+The installed app is the same page as in the browser: it needs your server to be reachable and keeps nothing of your stock on the device. Only the app's own files (scripts, styles, symbols) are kept by the browser so it starts faster.
