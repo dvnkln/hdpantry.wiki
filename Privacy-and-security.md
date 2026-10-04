@@ -31,7 +31,7 @@ Codes are read on your device: the camera picture and photos of codes never leav
 
 ## Login
 
-- **One cookie**, `hdpantry_session`. It holds a random token and nothing else; scripts cannot read it. The database only stores a fingerprint of the token, computed with your `SECRET`, so a copy of the database is not enough to log in.
+- **Two cookies.** `hdpantry_theme` only remembers the colour scheme (`system`, `dark` or `light`) so the login page looks the same as the rest. `hdpantry_session` keeps you logged in. It holds a random token and nothing else; scripts cannot read it. The database only stores a fingerprint of the token, computed with your `SECRET`, so a copy of the database is not enough to log in.
 - You stay logged in for 30 days after your last visit. Logging out ends it right away.
 - hdpantry stores nothing else in your browser.
 - **Wrong passwords:** after 5 wrong passwords the address they came from is blocked for 1 minute, then for 5, then for 15 minutes each time. Each wrong password writes one line with that address to the container log (`docker logs`) – never the password or the username that was typed.
