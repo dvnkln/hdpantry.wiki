@@ -12,7 +12,7 @@ Nobody. There is no update check, nothing is looked up or reported anywhere, and
 
 ## What your browser loads
 
-Nothing from other servers. Pages, scripts, styles and icons come from your own hdpantry; the text uses the fonts already on your device. The library that reads QR codes will be part of the app as well, so codes are read on your device.
+Nothing from other servers. Pages, scripts, styles and icons come from your own hdpantry; the text uses the fonts already on your device. The library that reads QR codes is part of the app as well.
 
 hdpantry also tells the browser to refuse anything from elsewhere – scripts, images, fonts, connections – so this cannot change by accident. Other websites cannot embed hdpantry in a frame, and of the sensors of your device only the camera may be used, and only by hdpantry itself.
 
@@ -22,9 +22,12 @@ In the Docker volume, in the database file `/data/hdpantry.db`:
 
 - your username and your password – the password only as a salted hash (scrypt), never readable,
 - the interface language,
+- your containers: the code on each one exactly as it was scanned, its size if the code names one, and the name you gave it,
 - one entry for every browser you are logged in with (see below).
 
-Containers and what is in them will be stored there too, once that part exists.
+What is in the containers will be stored there too, once that part exists.
+
+Codes are read on your device: the camera picture and photos of codes never leave your browser, only the text of a code is sent to your hdpantry. If a code contains a web address, hdpantry stores and shows it as text and never opens it.
 
 ## Login
 
