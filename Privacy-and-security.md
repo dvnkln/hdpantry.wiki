@@ -1,0 +1,41 @@
+What stays on your server and how your data is stored.
+
+## In short
+
+- Everything lives in one database file on **your** server. hdpantry has no cloud, no accounts at a third party, no statistics and no tracking.
+- At present hdpantry makes **no connections to the outside at all** – neither the server nor your browser.
+- Should a future version be able to contact another service, it will be listed on this page: which address, what for and what is sent.
+
+## Who the server talks to
+
+Nobody. There is no update check, nothing is looked up or reported anywhere, and no keys of other services are needed.
+
+## What your browser loads
+
+Nothing from other servers. Pages, scripts, styles and icons come from your own hdpantry; the text uses the fonts already on your device. The library that reads QR codes will be part of the app as well, so codes are read on your device.
+
+hdpantry also tells the browser to refuse anything from elsewhere – scripts, images, fonts, connections – so this cannot change by accident. Other websites cannot embed hdpantry in a frame, and of the sensors of your device only the camera may be used, and only by hdpantry itself.
+
+## What is stored
+
+In the Docker volume, in the database file `/data/hdpantry.db`:
+
+- your username and your password – the password only as a salted hash (scrypt), never readable,
+- the interface language,
+- one entry for every browser you are logged in with (see below).
+
+Containers and what is in them will be stored there too, once that part exists.
+
+## Login
+
+- **One cookie**, `hdpantry_session`. It holds a random token and nothing else; scripts cannot read it. The database only stores a fingerprint of the token, computed with your `SECRET`, so a copy of the database is not enough to log in.
+- You stay logged in for 30 days after your last visit. Logging out ends it right away.
+- hdpantry stores nothing else in your browser.
+- **Wrong passwords:** after 5 wrong passwords the address they came from is blocked for 1 minute, then for 5, then for 15 minutes each time. Each wrong password writes one line with that address to the container log (`docker logs`) – never the password or the username that was typed.
+- **Forms from other websites** are refused: hdpantry only accepts what comes from the addresses listed in `ORIGIN`.
+
+## What you should do
+
+- **Use HTTPS** – without it your password and the cookie travel unencrypted through your network. See [[HTTPS]].
+- **Keep `SECRET` secret** and do not change it without need: changing it logs out all devices.
+- **Back up the volume** if the data matters to you. A built-in export will come later.

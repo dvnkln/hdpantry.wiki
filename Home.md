@@ -1,1 +1,21 @@
-Welcome to the hdpantry wiki!
+Welcome to the **hdpantry** documentation – a self-hosted pantry tracker for reusable vacuum containers and bags with a QR code.
+
+> 🚧 **Early development.** hdpantry cannot track anything yet; so far there is set-up, login and the container to run it in. These pages describe what exists today and grow with the app.
+
+New here? Start with **[[Installation]]**.
+
+## Guides
+
+| | |
+| --- | --- |
+| 🐳 **[[Installation]]** | Docker Compose and the `.env` file |
+| 🔐 **[[HTTPS]]** | Reverse proxy, the `ORIGIN` setting, and why the camera needs it |
+| 🛡️ **[[Privacy and security]]** | What stays on your server and how your data is stored |
+| 🔑 **[[Reset your password]]** | When you forgot your password or username |
+| 💻 **[[Development]]** | Running hdpantry from source |
+
+## More
+
+- [Roadmap](https://github.com/dvnkln/hdpantry/blob/main/ROADMAP.md) – ideas for later
+- [Report a bug or suggest an idea](https://github.com/dvnkln/hdpantry/issues)
+- [Source code and README](https://github.com/dvnkln/hdpantry)
