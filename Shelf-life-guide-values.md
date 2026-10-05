@@ -34,4 +34,4 @@ The values are deliberately cautious and clearly shorter than the tables of appl
 - [Klingshirn et al. (2025): Gefrierlagerung und Verbraucherverhalten, Hauswirtschaft und Wissenschaft](https://haushalt-wissenschaft.de/wp-content/uploads/2025/01/HUW_10_2024_Klingshirn_Gefrierlagerung.pdf)
 - [U.S. Department of Agriculture, FSIS – FoodKeeper data](https://catalog.data.gov/dataset/fsis-foodkeeper-data) (public domain)
 
-hdpantry does not contact any of these sites; the values are part of the app.
+The values are part of the app.

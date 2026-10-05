@@ -3,19 +3,23 @@ What stays on your server and how your data is stored.
 ## In short
 
 - Everything lives in one database file on **your** server. hdpantry has no cloud, no accounts at a third party, no statistics and no tracking.
-- hdpantry makes **no connections to the outside** – with one exception that is off until you switch it on: push notifications (see below).
+- hdpantry makes **no connections to the outside** – unless you set up notifications: then messages go to the targets you added, and nowhere else (see below).
 - Should a future version be able to contact another service, it will be listed on this page: which address, what for and what is sent.
 
 ## Who the server talks to
 
 By default: nobody. There is no update check, nothing is looked up or reported anywhere, and no keys of other services are needed.
 
-**Push notifications** are the one exception, and only once you switch them on for a device under **Settings → Notifications**:
+**Notifications** are the exception, and only for targets you added yourself under **Settings → Notifications**. A reminder contains the name of the content, when it expires and where it is stored.
 
-- A push message cannot go from your server to your phone directly. Every browser has a push service of its maker that wakes the device: Google (Chrome, most Android browsers), Mozilla (Firefox), Apple (Safari, installed apps on iPhone and iPad) or Microsoft (Edge on Windows). hdpantry sends its messages there and nowhere else – the list is fixed in the app.
-- The message is **encrypted for your device**. The push service sees that your server sent something to that device and when, not what it says.
-- Nothing is sent while no device is switched on. Removing a device under Settings → Notifications ends it.
-- A reminder contains the name of the content, when it expires and where it is stored – readable only on your device. More in [[Notifications]].
+| Target | Where the message goes | Who can read it |
+| --- | --- | --- |
+| This device | The push service of your browser's maker: Google (Chrome, most Android browsers), Mozilla (Firefox), Apple (Safari, installed apps on iPhone and iPad) or Microsoft (Edge on Windows). The list is fixed in the app. | Only your device – the message is encrypted for it. The push service sees that your server sent something and when. |
+| Pushover | `api.pushover.net` | Pushover, in readable form. |
+| ntfy | `ntfy.sh` or the ntfy server you entered | That server, in readable form – and anyone who knows the topic, unless it is protected. |
+| Webhook | The address you entered (redirects are not followed) | Whoever runs that address: what you put into the content. |
+
+Nothing is sent while there is no target or reminders are off. Removing a target ends it. More in [[Notifications]].
 
 ## What your browser loads
 
@@ -36,7 +40,7 @@ In the Docker volume, in the database file `/data/hdpantry.db` (and, if you swit
 - your containers: the code on each one exactly as it was scanned (or as you typed it) and its size if the code names one,
 - what is in them: name, kind of food and symbol, optional note and amount, where it is stored, best before, fill level – and what was in them before, so a container can show its history. Marking something as eaten keeps it in that history; deleting a container in the settings removes it for good,
 - what you corrected: the kind of food and symbol you chose for a name, so it is suggested that way next time,
-- for every device with notifications switched on: its address at the push service and the two keys that encrypt messages for it,
+- your notification targets: for a device its address at the push service and the two keys that encrypt messages for it; for Pushover, ntfy and webhooks what you entered, including keys and tokens (they are never shown again in the app, but they are in the database and its backups),
 - one entry for every browser you are logged in with (see below).
 
 Codes are read on your device: the camera picture and photos of codes never leave your browser, only the text of a code is sent to your hdpantry. If a code contains a web address, hdpantry stores and shows it as text and never opens it.

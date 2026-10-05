@@ -47,7 +47,7 @@ This builds the image from your working copy and starts it as `hdpantry-test` on
 
 SvelteKit (Node adapter, Svelte 5), TypeScript, Drizzle ORM with SQLite (`better-sqlite3`) and Tailwind CSS.
 
-- **No connections to the outside:** no scripts, fonts or images from other servers, no requests from the server. Everything is bundled.
+- **Nothing from other servers:** no scripts, fonts or images from elsewhere, everything is bundled. The server only sends requests for notification targets the user set up (see [[Privacy and security]]).
 - **Database changes** through migrations in `drizzle/` – they run automatically on start. From the first release on, only new migrations that keep existing data.
 - **Texts** shown in the app live in `src/lib/i18n/en.ts` and `de.ts`; both files need the same entries.
 - **Server-only code** lives in `src/lib/server/`.
