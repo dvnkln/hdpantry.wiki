@@ -8,6 +8,7 @@
 **Your data**
 
 - [[Shelf life guide values]]
+- [[Notifications]]
 - [[Export and import]]
 - [[Backups and restore]]
 - [[Privacy and security]]

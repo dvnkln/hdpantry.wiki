@@ -1,4 +1,4 @@
-Welcome to the **hdpantry** documentation – a self-hosted pantry tracker for reusable vacuum containers and bags with a QR code.
+Welcome to the **hdpantry** documentation – a self-hosted pantry tracker: know what you have and what should be eaten first.
 
 > 🚧 **Early development.** hdpantry works, but there is no release and no published image yet – for now it is built from the source code, as described in [[Installation]].
 
@@ -11,6 +11,7 @@ New here? Start with **[[Installation]]**.
 | 🐳 **[[Installation]]** | Docker Compose and the `.env` file |
 | 🔐 **[[HTTPS]]** | Reverse proxy, the `ORIGIN` setting, why the camera needs it, and installing hdpantry as an app |
 | 📅 **[[Shelf life guide values]]** | What the suggested dates are worth and where they come from |
+| 🔔 **[[Notifications]]** | Reminders on your phone before something expires |
 | 📤 **[[Export and import]]** | Save your stock as a file and load it again |
 | 💾 **[[Backups and restore]]** | Automatic copies of the database and how to put one back |
 | 🛡️ **[[Privacy and security]]** | What stays on your server and how your data is stored |
