@@ -7,7 +7,7 @@ hdpantry itself speaks plain HTTP and expects a **reverse proxy** in front of it
 1. Point the proxy at the container (e.g. `http://<server>:3001`).
 2. Put the HTTPS address into `ORIGIN` in your `.env`, e.g. `ORIGIN=https://pantry.example.com`.
 3. Restart: run the `docker compose … up -d` command from [[Installation]] again.
-4. Open hdpantry through the proxy and confirm the proxy under **Settings → Connection** (see below). The same page shows whether your connection is encrypted and which addresses are allowed.
+4. Open hdpantry through the proxy and confirm the proxy under **Settings → Server → Connection** (see below). The overview at the top of that page shows at a glance whether everything is fine.
 
 The proxy has to pass the original host name on to hdpantry (the `Host` header). Nginx Proxy Manager, Caddy and Traefik do this by default; plain nginx needs `proxy_set_header Host $http_host;` next to `proxy_pass`.
 
@@ -27,7 +27,7 @@ After several wrong passwords, hdpantry blocks the address they came from for a 
 
 The proxy passes the visitor's real address along (header `X-Forwarded-For` – Nginx Proxy Manager, Caddy and Traefik do this by default). Anybody could send such a header, though, so hdpantry only believes it once the proxy is confirmed. Someone who opens hdpantry directly, past the proxy, cannot pretend to be somebody else – the port of the container does not have to be closed for this.
 
-**Settings → Connection** shows how your request arrived and offers the way that works in your set-up:
+The **Connection** box shows how your request arrived and offers the way that works in your set-up:
 
 - **Reverse proxy not confirmed, with a button:** press **Confirm reverse proxy**. hdpantry then trusts requests coming from the proxy's address. If the proxy runs in a container, its address can change when it is recreated – enter the range of its Docker network under _Advanced_ instead (e.g. `172.18.0.0/16`).
 - **Reverse proxy not confirmed, with three numbered steps:** in some set-ups Docker forwards all connections itself, and every request seems to come from the same address (rootless Docker, a proxy on the Docker host itself, IPv6). The proxy then proves itself with a key: create the key, add the line shown there to your proxy, reload the page.
@@ -82,7 +82,7 @@ location / {
 }
 ```
 
-Then reload the Connection page through the proxy: it should say **Reverse proxy confirmed** and name the address of your own device or internet connection. Treat the key like a password; _New key_ replaces it (the proxy then needs the new line).
+Then reload the page through the proxy: it should say **Reverse proxy confirmed** and name the address of your own device or internet connection. Treat the key like a password; _New key_ replaces it (the proxy then needs the new line).
 
 With several proxies in a row (for example Cloudflare in front of your own proxy), also enter the outer ones under _Advanced_, so hdpantry skips them when reading the visitor's address.
 
