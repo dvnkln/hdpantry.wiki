@@ -23,7 +23,12 @@ ORIGIN=http://192.168.1.50:3001
 | --- | --- |
 | `SECRET` | Random string, at least 32 characters: `openssl rand -hex 32` |
 | `TZ` | Your [time zone](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones), e.g. `Europe/Berlin` |
-| `ORIGIN` | **Exactly** the address you open the app with (protocol + host + port, no trailing slash) – otherwise login fails. E.g. `http://192.168.1.50:3001`, or `https://pantry.example.com` behind a reverse proxy. Several addresses: comma-separated |
+| `ORIGIN` | **Exactly** the address you open the app with (protocol + host + port, no trailing slash) – otherwise login fails. Several addresses: comma-separated |
+
+Examples for `ORIGIN`:
+
+- `http://192.168.1.50:3001`
+- `https://pantry.example.com` behind a reverse proxy
 
 These three are all there is. Everything else is set inside the app.
 

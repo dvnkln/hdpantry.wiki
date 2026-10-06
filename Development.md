@@ -20,7 +20,8 @@ Put a random `SECRET` into `.env` (`openssl rand -hex 32`); `ORIGIN` is not need
 npm run dev
 ```
 
-Open <http://localhost:5173>. Changes to the code show up right away. The database is stored in the `data` folder inside the project; that folder is never committed.
+- Open <http://localhost:5173>. Changes to the code show up right away.
+- The database is stored in the `data` folder inside the project; that folder is never committed.
 
 ## Useful commands
 
@@ -41,7 +42,8 @@ GitHub runs `check`, `lint` and `test` on every push and pull request.
 docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
 ```
 
-This builds the image from your working copy and starts it as `hdpantry-test` on port 3001, with its own data volume. `ORIGIN` in `.env` has to name the address you open it with.
+- This builds the image from your working copy and starts it as `hdpantry-test` on port 3001, with its own data volume.
+- `ORIGIN` in `.env` has to name the address you open it with.
 
 ## How the project is built
 

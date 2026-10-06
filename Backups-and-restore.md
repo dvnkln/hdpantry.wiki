@@ -16,19 +16,36 @@ Under **Settings → Maintenance** the task **Backup** copies the database on a 
 - **How many backups to keep:** older ones are deleted automatically.
 - **Run now** makes a backup right away – also while the task is off.
 
-The card shows when the task last ran, how long it took and when it runs next. If a run fails, the reason is shown there, and **Settings → Server** lists it in its overview.
+**How it went**
 
-The other tasks on that page look after the app itself: **Send notifications** (every hour, cannot be switched off – whether anything is sent is decided under Settings → Notifications), **Database care** and **Delete expired logins**.
+- The card shows when the task last ran, how long it took and when it runs next.
+- If a run fails, the reason is shown there, and **Settings → Server** lists it in its overview.
+- If the server was off at the planned time, the backup is made shortly after the next start.
 
-The copies are stored in `/data/backups` inside the volume, named like `hdpantry-2026-09-27_030000.db`. On the same page you can download or delete each one. If the server was off at the planned time, the backup is made shortly after the next start.
+**Where the copies are**
+
+- In `/data/backups` inside the volume, named like `hdpantry-2026-09-27_030000.db`.
+- On the same page you can download or delete each one.
 
 > A backup inside the volume does not help when the volume itself is lost. Download a copy from time to time, or include the volume in the backup of your server.
 
 A backup file contains the scrambled form of your password (never the password itself) and your logins. Keep it as private as the server.
 
+### The other tasks on that page
+
+They look after the app itself:
+
+- **Send notifications** – every hour, cannot be switched off. Whether anything is sent is decided under Settings → Notifications.
+- **Database care**
+- **Delete expired logins**
+
 ## Backing up the whole volume
 
-That works as well – but copy it **while the container is stopped**, or always copy the three files `hdpantry.db`, `hdpantry.db-wal` and `hdpantry.db-shm` together. hdpantry keeps recent changes in the `-wal` file for a moment; a copy of only `hdpantry.db` taken while the app is running may be incomplete. The backups made by the app do not have this problem.
+That works as well – with one thing to watch:
+
+- Copy it **while the container is stopped**, or always copy the three files `hdpantry.db`, `hdpantry.db-wal` and `hdpantry.db-shm` together.
+- hdpantry keeps recent changes in the `-wal` file for a moment. A copy of only `hdpantry.db` taken while the app is running may be incomplete.
+- The backups made by the app do not have this problem.
 
 ## Restoring a backup
 
@@ -48,6 +65,10 @@ docker run --rm -v <volume name>:/data -v "$PWD":/in alpine sh -c '
 docker compose start
 ```
 
-What the three lines do: put the backup in place of the database, remove the leftover helper files of the old database, and give the file to the user the app runs as.
+What the three lines do:
+
+1. put the backup in place of the database,
+2. remove the leftover helper files of the old database,
+3. give the file to the user the app runs as.
 
 Afterwards everything is as it was when the backup was made – including username and password of that time.
