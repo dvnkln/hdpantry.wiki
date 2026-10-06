@@ -7,7 +7,7 @@ Under **Reminders** you choose how you want to be told:
 - **Off**, **one by one** (a message per content; tapping it opens that container) or **together** (one summary a day; tapping it opens your stock).
 - **From:** the hour of the day from which the messages of that day are sent. The time follows the `TZ` setting in `.env`.
 - **What to remind of** – each of the three can be switched on and off:
-  - **Expires soon** – on the day something reaches your “expires soon” threshold (Settings → General, 3 days by default).
+  - **Expires soon** – **once**, on the day something reaches your “expires soon” threshold (Settings → General, 3 days by default), or **daily**: every morning from that day until its best-before date. The small toggle next to the name switches between the two.
   - **Expires today** – on its best-before date.
   - **Has expired** – once, on the day after.
 
@@ -15,9 +15,10 @@ Every choice is saved the moment you make it.
 
 Good to know:
 
-- Something that is already close to its date when you record it – soup that keeps for two days, say – does not report “expires soon” right away. Its date itself is still announced.
+- Something that is already close to its date when you record it – soup that keeps for two days, say – does not report “expires soon” right away, but the next morning.
+- With _daily_ and many contents, _together_ keeps it to one message a morning.
 - Nothing is announced twice. If you change the best-before date of a content, it is announced again for the new date.
-- If the server was off, reminders of the last two days are caught up.
+- If the server was off, reminders of the last two days are caught up (of the daily ones only today's).
 - The dates are estimates – a reminder is a nudge to look, not a verdict. See [[Shelf life guide values]].
 
 ## Targets
