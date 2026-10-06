@@ -7,7 +7,7 @@ HTTPS is recommended in general – also when you only use hdpantry at home.
 
 hdpantry itself speaks plain HTTP and expects a **reverse proxy** in front of it for HTTPS – for example [Nginx Proxy Manager](https://nginxproxymanager.com), [Caddy](https://caddyserver.com) or [Traefik](https://traefik.io).
 
-1. Point the proxy at the container (e.g. `http://<server>:3001`).
+1. Point the proxy at the container (e.g. `http://<server>:3000`).
 2. Put the HTTPS address into `ORIGIN` in your `.env`, e.g. `ORIGIN=https://pantry.example.com`.
 3. Restart: run the `docker compose … up -d` command from [[Installation]] again.
 4. Open hdpantry through the proxy and confirm the proxy under **Settings → Server → Connection** (see below). The overview at the top of that page shows at a glance whether everything is fine.
@@ -22,7 +22,7 @@ The proxy has to pass the original host name on to hdpantry (the `Host` header).
 If you open hdpantry under more than one address (for example via your domain and directly via IP), list all of them, comma-separated. The first one is the main address:
 
 ```env
-ORIGIN=https://pantry.example.com,http://192.168.1.50:3001
+ORIGIN=https://pantry.example.com,http://192.168.1.50:3000
 ```
 
 If the address in the browser is not in this list, logging in and every form fail with a 403 error.
@@ -74,7 +74,7 @@ The page shows the line with your key filled in (hidden as dots until you press 
 
 ```
 pantry.example.com {
-	reverse_proxy 192.168.1.50:3001 {
+	reverse_proxy 192.168.1.50:3000 {
 		header_up X-Hdpantry-Proxy-Key "<key>"
 	}
 }
@@ -92,7 +92,7 @@ labels:
 
 ```nginx
 location / {
-	proxy_pass http://192.168.1.50:3001;
+	proxy_pass http://192.168.1.50:3000;
 	proxy_set_header Host $http_host;
 	proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
 	proxy_set_header X-Hdpantry-Proxy-Key "<key>";

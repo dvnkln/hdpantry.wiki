@@ -1,7 +1,5 @@
 Welcome to the **hdpantry** documentation – a self-hosted pantry tracker: know what you have and what should be eaten first.
 
-> 🚧 **Early development.** hdpantry works, but there is no release and no published image yet – for now it is built from the source code, as described in [[Installation]].
-
 New here? Start with **[[Installation]]**.
 
 ## Guides
@@ -10,6 +8,7 @@ New here? Start with **[[Installation]]**.
 | --- | --- |
 | 🐳 **[[Installation]]** | Docker Compose and the `.env` file |
 | 🔐 **[[HTTPS]]** | Reverse proxy, the `ORIGIN` setting, why the camera needs it, and installing hdpantry as an app |
+| ⬆️ **[[Updating]]** | Getting a new version |
 | 📅 **[[Shelf life guide values]]** | What the suggested dates are worth and where they come from |
 | 🔔 **[[Notifications]]** | Reminders before something expires: on your devices, through Pushover, ntfy or a webhook |
 | 📤 **[[Export and import]]** | Save your stock as a file and load it again |
@@ -20,6 +19,7 @@ New here? Start with **[[Installation]]**.
 
 ## More
 
+- [Changelog](https://github.com/dvnkln/hdpantry/blob/main/CHANGELOG.md) – what changed in each version
 - [Roadmap](https://github.com/dvnkln/hdpantry/blob/main/ROADMAP.md) – ideas for later
 - [Report a bug or suggest an idea](https://github.com/dvnkln/hdpantry/issues)
 - [Source code and README](https://github.com/dvnkln/hdpantry)

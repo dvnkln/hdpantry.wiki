@@ -4,6 +4,7 @@
 
 - [[Installation]]
 - [[HTTPS]]
+- [[Updating]]
 
 **Your data**
 

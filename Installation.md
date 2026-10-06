@@ -1,22 +1,50 @@
 hdpantry runs as a single Docker container. All data lives in one volume.
 
-> 🚧 There is **no published image yet** – hdpantry is in early development. Until the first release, build the image from the source code as described here.
+## 1. Folder and files
 
-## 1. Get the source
+The quick way – create a folder and download the two files into it:
 
 ```bash
-git clone https://github.com/dvnkln/hdpantry.git
-cd hdpantry
+mkdir hdpantry && cd hdpantry
+curl -fsSLO https://raw.githubusercontent.com/dvnkln/hdpantry/main/docker-compose.yml
+curl -fsSL -o .env https://raw.githubusercontent.com/dvnkln/hdpantry/main/.env.example
 ```
+
+No `curl` on your system? `wget` does the same:
+
+```bash
+wget https://raw.githubusercontent.com/dvnkln/hdpantry/main/docker-compose.yml
+wget -O .env https://raw.githubusercontent.com/dvnkln/hdpantry/main/.env.example
+```
+
+Or create the folder by hand with this `docker-compose.yml`:
+
+```yaml
+services:
+  hdpantry:
+    image: ghcr.io/dvnkln/hdpantry:latest
+    container_name: hdpantry
+    restart: unless-stopped
+    ports:
+      - '3000:3000'
+    env_file: .env
+    volumes:
+      - hdpantry-data:/data
+
+volumes:
+  hdpantry-data:
+```
+
+**Another port?** Change the left side of `3000:3000` (e.g. `8080:3000`) and adjust `ORIGIN` accordingly.
 
 ## 2. .env
 
-In that folder, create a `.env` file (template: [`.env.example`](https://github.com/dvnkln/hdpantry/blob/main/.env.example)):
+Fill in the `.env` file you downloaded – or create it next to the `docker-compose.yml` (template: [`.env.example`](https://github.com/dvnkln/hdpantry/blob/main/.env.example)):
 
 ```env
 SECRET=
 TZ=Europe/Berlin
-ORIGIN=http://192.168.1.50:3001
+ORIGIN=http://192.168.1.50:3000
 ```
 
 | Variable | What to put in |
@@ -27,29 +55,30 @@ ORIGIN=http://192.168.1.50:3001
 
 Examples for `ORIGIN`:
 
-- `http://192.168.1.50:3001`
+- `http://192.168.1.50:3000`
 - `https://pantry.example.com` behind a reverse proxy
 
 These three are all there is. Everything else is set inside the app.
 
-## 3. Build and start
+## 3. Start
 
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+docker compose up -d
 ```
 
-This builds the image from the source and starts a container named `hdpantry-test` on port **3001**, with its own data volume.
-
 Open the `ORIGIN` address. On the first start you choose the language and create your account – the only one of the installation.
-
-**Another port?** Change the left side of `3001:3000` in `docker-compose.build.yml` and adjust `ORIGIN` accordingly.
 
 ## 4. HTTPS
 
 The scanner uses the camera of your phone, and browsers only allow that over HTTPS. The same goes for installing hdpantry as an app. See [[HTTPS]].
 
+## Later
+
+- A new version? See [[Updating]].
+- Rather build the image yourself? See [[Development]].
+
 ## Trouble?
 
 - **Login or any form fails with “Cross-site POST form submissions are forbidden” (403):** `ORIGIN` does not match the address in your browser exactly. See [[HTTPS]].
-- **The container stops right away with “SECRET must be set …”:** `SECRET` is missing or shorter than 32 characters. Check with `docker logs hdpantry-test`.
+- **The container stops right away with “SECRET must be set …”:** `SECRET` is missing or shorter than 32 characters. Check with `docker logs hdpantry`.
 - **Forgot your password?** See [[Reset your password]].
