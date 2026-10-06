@@ -9,12 +9,16 @@ There are two ways to keep a copy, and they do different things:
 
 ## Scheduled backups in the app
 
-Under **Settings → Maintenance** hdpantry can back up its database on a schedule. This is **off by default**.
+Under **Settings → Maintenance** the task **Backup** copies the database on a schedule. It is **off by default**.
 
-- **Automatically on a schedule** switches it on.
-- **How often:** daily, weekly (on a day of your choice) or monthly (on the first), at the time you set. The time follows the `TZ` setting in `.env`.
+- The switch at the top right of the card turns it on.
+- **How often**, **time** (and the weekday for weekly): when the copy is made. Times are in the time zone of the server (`TZ` in `.env`). The small arrow next to “How often” brings back the default schedule.
 - **How many backups to keep:** older ones are deleted automatically.
-- **Run now** makes a backup right away – also while the schedule is off.
+- **Run now** makes a backup right away – also while the task is off.
+
+The card shows when the task last ran, how long it took and when it runs next. If a run fails, the reason is shown there, and **Settings → Server** lists it in its overview.
+
+The other tasks on that page look after the app itself: **Send notifications** (every hour, cannot be switched off – whether anything is sent is decided under Settings → Notifications), **Database care** and **Delete expired logins**.
 
 The copies are stored in `/data/backups` inside the volume, named like `hdpantry-2026-09-27_030000.db`. On the same page you can download or delete each one. If the server was off at the planned time, the backup is made shortly after the next start.
 
