@@ -109,7 +109,7 @@ Through [ntfy](https://ntfy.sh) – the public service ntfy.sh or an ntfy server
 **Good to know**
 
 - Tapping the notification opens the container in hdpantry – which works wherever your phone can reach it.
-- Tried against an ntfy server of our own: message, link and icon address arrive as described.
+- Tried against an ntfy server of our own: message, link and icon address arrive as described. A topic without access rules could be read there without logging in.
 - **Not tried:** the public service ntfy.sh, the access token, and how the notification _looks_ in the ntfy app on a phone.
 
 ### Webhook
@@ -181,8 +181,8 @@ If you would rather keep nothing in Apprise, use the address `…/notify` and ad
 | --- | --- |
 | This device | Only your server and your device. The push service of your browser's maker passes the message on but cannot read it |
 | Pushover | Pushover. The HTTPS connection protects title, text and link on the way, not from Pushover |
-| ntfy, public service ntfy.sh | ntfy.sh, and anyone who knows the name of your topic. According to ntfy, messages are also published to Google's notification service |
+| ntfy, public service ntfy.sh | ntfy.sh, and anyone who knows the name of your topic |
 | ntfy, a server of your own | That server – and anyone who can reach it and knows the topic, unless it is protected |
 | Webhook | Whoever runs the address you entered receives what you put into the content |
 
-This is the short version. What exactly is sent, what each service states about it itself, and the links to their pages: [Privacy and security → Notifications](Privacy-and-security#notifications).
+This is the short version. What exactly hdpantry sends and stores, and the links to the privacy information of each service: [Privacy and security → Notifications](Privacy-and-security#notifications).

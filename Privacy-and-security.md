@@ -32,15 +32,14 @@ Who can read the content of a message depends on the target:
 | --- | --- | --- |
 | [Your own devices](#your-own-devices) | The push service of your browser's maker | Only your server and your device |
 | [Pushover](#pushover) | `api.pushover.net` | Pushover |
-| [ntfy](#ntfy), public service ntfy.sh | `ntfy.sh` | ntfy.sh, and anyone who knows the name of your topic. According to ntfy, messages are also published to Google's notification service |
+| [ntfy](#ntfy), public service ntfy.sh | `ntfy.sh` | ntfy.sh, and anyone who knows the name of your topic. According to [ntfy's privacy policy](https://docs.ntfy.sh/privacy/), messages “may be transmitted through Google's FCM infrastructure” |
 | [ntfy](#ntfy), a server of your own | The server you entered | That server – and anyone who can reach it and knows the topic, unless it is protected |
 | [Webhook](#webhook) | The address you entered | Whoever runs that address |
 
-> **How to read the sections below**
+> **What this page covers**
 >
-> - _What hdpantry sends_ is what the app does – you can check it in the source code.
-> - _What the service states_ are the service's own words, read on 6 October 2026. hdpantry cannot check them; the linked pages have the current wording.
-> - _From our own test_ is what was tried with hdpantry itself.
+> - What hdpantry sends and what it stores – you can check both in the source code.
+> - What a service does with a message afterwards (how long it keeps it, whom it passes it on to) is described by the service itself. Each section links to its privacy information.
 
 ### Your own devices
 
@@ -63,11 +62,11 @@ hdpantry only accepts addresses at these services. The list is fixed in the app.
 
 **What the push service cannot see**
 
-- The content. It is encrypted with keys that only your browser has. The standard for this ([RFC 8291](https://www.rfc-editor.org/rfc/rfc8291.html)) is built so that the push service can pass a message on but can neither read nor change it.
+- The content. hdpantry encrypts it with keys that only your browser has. The standard for this ([RFC 8291](https://www.rfc-editor.org/rfc/rfc8291.html)) is built so that the push service can pass a message on but can neither read nor change it.
 
 **What the push service does learn**
 
-- That your server sent a message to that device, when, and how large it was. In the words of the standard: “The timing and length of communication cannot be hidden from the push service.”
+- That your server sent a message to that device, when, and how large it was.
 - That the message is to be delivered right away, and that it may be dropped if the device cannot be reached for a day.
 - The public key of your installation – the same for all your devices.
 - A contact address. For every installation this is the project page `https://github.com/dvnkln/hdpantry`, not the address of your server.
@@ -75,10 +74,6 @@ hdpantry only accepts addresses at these services. The list is fixed in the app.
 **The picture**
 
 - The small picture of a notification is part of the app. Your device loads it from **your** hdpantry, not from the push service.
-
-**From our own test**
-
-- A test message and reminders arrived on an Android phone and on a computer.
 
 **Stored in hdpantry**
 
@@ -97,26 +92,12 @@ Address: `api.pushover.net`
 
 hdpantry sends no pictures. Nothing of it is encrypted beyond the HTTPS connection: that protects it on the way, not from Pushover. **Pushover can read all of it.**
 
-**What Pushover states**
-
-- “Messages on our servers are stored in plain-text but are only stored long enough to send them out to your devices”.
-- Messages that were delivered but not acknowledged by a device are deleted from its servers after 21 days.
-- For its iPhone and Android apps, Pushover encrypts a message with a key of the device before sending it through Apple's and Google's notification servers.
-
-Sources: [Are messages/notifications encrypted?](https://support.pushover.net/i46-are-messages-notifications-encrypted) · [Notification storage and delivery](https://support.pushover.net/i39-notification-storage-and-delivery)
-
-**From our own test**
-
-- A test message arrived in the Pushover app on a phone.
-
-**Not used by hdpantry**
-
-- Pushover offers [end-to-end encryption](https://pushover.net/api#e2ee) with a key of your own. According to Pushover it covers title, text and link and hides them from Pushover's servers as well. hdpantry does not support it.
-
 **Stored in hdpantry**
 
 - Token, user key, your choice of devices and the device names Pushover reported, in the database.
 - Token and user key are never shown again in the app.
+
+What Pushover does with a message is described by Pushover: [Are messages/notifications encrypted?](https://support.pushover.net/i46-are-messages-notifications-encrypted) · [Notification storage and delivery](https://support.pushover.net/i39-notification-storage-and-delivery)
 
 ### ntfy
 
@@ -132,35 +113,14 @@ Nothing of it is encrypted beyond the connection – and the connection only if 
 
 The icon itself is not sent. The ntfy app loads it from the address in the message: your hdpantry, or the icon address you entered.
 
-**What ntfy states about the public service ntfy.sh**
-
-- Messages are kept on its servers for 12 hours.
-- “The logs do contain topic names and IP addresses”, used for nothing “other than troubleshooting and rate limiting”.
-- In the words of the documentation, “all messages are also published to Firebase Cloud Messaging (FCM)” – Google's service that delivers notifications to the Android app from the Play Store and to the iPhone app. In the words of the privacy policy: “Message metadata and content may be transmitted through Google's FCM infrastructure”.
-- “Everyone can read and write to any topic.” Whoever knows or guesses the name of your topic can read your messages and send you some.
-
-Sources: [Privacy policy](https://docs.ntfy.sh/privacy/) · [Will you know what topics exist?](https://docs.ntfy.sh/faq/#will-you-know-what-topics-exist-can-you-spy-on-me) · [Is Firebase used?](https://docs.ntfy.sh/faq/#is-firebase-used) · [Access control](https://docs.ntfy.sh/config/#access-control)
-
-**From our own test**
-
-- Against an ntfy server of our own: title, text, link and icon address arrived as described.
-- A topic without access rules could be read there without logging in.
-- **Not tried:** the public service ntfy.sh, an access token on a protected topic, and how the notification looks in the ntfy app on a phone.
-
-**With an ntfy server of your own**
-
-What is kept, who may use a topic and whether anything is passed on is then your configuration. According to the ntfy documentation:
-
-- Firebase is optional and only works with an Android app you build yourself.
-- Topics are open to everyone who can reach the server, unless you set up access control.
-- If you set `upstream-base-url` for instant notifications on iPhones, your server sends ntfy.sh, for every message, the ID of the message and a checksum of the topic address – not the content.
-
-Sources: [Firebase](https://docs.ntfy.sh/config/#firebase-fcm) · [Access control](https://docs.ntfy.sh/config/#access-control) · [iOS instant notifications](https://docs.ntfy.sh/config/#ios-instant-notifications)
+> **A topic is not a password-protected inbox.** On ntfy.sh, and on a server of your own without access rules, whoever knows or guesses the name of your topic can read your messages and send you some (ntfy: [Access control](https://docs.ntfy.sh/config/#access-control)). Pick a long name nobody can guess.
 
 **Stored in hdpantry**
 
 - Server, topic, icon address and the access token, in the database.
 - The access token is never shown again in the app.
+
+What ntfy.sh does with a message is described by ntfy: [Privacy policy](https://docs.ntfy.sh/privacy/). With a server of your own it is your configuration: [ntfy documentation](https://docs.ntfy.sh/config/).
 
 ### Webhook
 
@@ -173,16 +133,12 @@ Address: the one you entered
 
 It goes to that address and nowhere else; redirects are not followed. Whether it is encrypted on the way depends on the address (`https://` or `http://`).
 
-**What happens to it there**
-
-- What the receiving service does with the message, and whether it passes it on, is up to that service.
-- Apprise, for example, forwards the message to every service you configured there. Each of them then receives it.
-- The services you can reach through Apprise or Gotify were not looked at for this page.
-
 **Stored in hdpantry**
 
 - Address, content and header, in the database.
 - The header is never shown again in the app.
+
+What the receiving service does with the message, and whether it passes it on, is up to that service. Apprise, for example, forwards it to every service you configured there.
 
 ## What your browser loads
 
