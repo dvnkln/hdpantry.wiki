@@ -147,6 +147,7 @@ Nothing from other servers.
 - Pages, scripts, styles and icons come from your own hdpantry.
 - The text uses the fonts already on your device; the one font of the hdpantry lettering is part of the app.
 - The library that reads QR codes is part of the app as well.
+- So is the text recognition that reads the short code printed on a container when its QR code cannot be scanned (two small models and their runtime, about 27 MB).
 
 **Links**
 
@@ -158,10 +159,12 @@ Nothing from other servers.
 - hdpantry also tells the browser to refuse anything from elsewhere – scripts, images, fonts, connections – so this cannot change by accident.
 - Other websites cannot embed hdpantry in a frame.
 - Of the sensors of your device only the camera may be used, and only by hdpantry itself.
+- hdpantry also tells the browser that it shares nothing with other websites (two headers, `Cross-Origin-Opener-Policy` and `Cross-Origin-Embedder-Policy`). In return the browser lets the text recognition compute faster.
 
 **Kept by the browser**
 
 - So that hdpantry starts faster and can be installed as an app, your browser keeps a copy of its scripts, styles and symbols.
+- It also keeps the files of the text recognition (about 15 MB to download). They are fetched in the background once, from your hdpantry, and not again with every update. If your device asks to save data, they are only fetched when first needed.
 - Pages and your stock are never kept there – they always come from your server.
 
 ## What is stored
@@ -186,7 +189,7 @@ Good to know:
 
 **Codes are read on your device**
 
-- The camera picture and photos of codes never leave your browser. Only the text of a code is sent to your hdpantry.
+- The camera picture and photos of codes never leave your browser – reading a QR code and reading the printed short code both happen on your device. Only the text of a code is sent to your hdpantry.
 - If a code contains a web address, hdpantry stores and shows it as text and never opens it.
 
 ## Login
@@ -200,7 +203,7 @@ Good to know:
 
 - The database only stores a fingerprint of the token, computed with your `SECRET`, so a copy of the database is not enough to log in.
 - You stay logged in for 30 days after your last visit. Logging out ends it right away.
-- Apart from these cookies and the app's own files mentioned above, hdpantry stores nothing in your browser.
+- Apart from these cookies, the app's own files mentioned above and one note that those files have been fetched, hdpantry stores nothing in your browser.
 
 **Wrong passwords**
 
