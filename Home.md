@@ -9,6 +9,7 @@ New here? Start with **[[Installation]]**.
 | 🐳 **[[Installation]]** | Docker Compose and the `.env` file |
 | 🔐 **[[HTTPS]]** | Reverse proxy, the `ORIGIN` setting, why the camera needs it, and installing hdpantry as an app |
 | ⬆️ **[[Updating]]** | Getting a new version |
+| 🛒 **[[Products]]** | Bought packs with a barcode or without one, and looking up their names |
 | 📅 **[[Shelf life guide values]]** | What the suggested dates are worth and where they come from |
 | 🔔 **[[Notifications]]** | Reminders before something expires: on your devices, through Pushover, ntfy or a webhook |
 | 📤 **[[Export and import]]** | Save your stock as a file and load it again |

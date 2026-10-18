@@ -3,9 +3,9 @@ What stays on your server and how your data is stored.
 ## In short
 
 - Everything lives in one database file on **your** server. hdpantry has no cloud, no accounts at a third party, no statistics and no tracking.
-- hdpantry makes **no connections to the outside** – unless you set up [notifications](#notifications). Then messages go to the targets you added, and nowhere else.
-  - To your own devices they travel through the push service of your browser's maker, which cannot read them.
-  - If you add Pushover, ntfy or a webhook as a target, that service receives them in readable form.
+- hdpantry makes **no connections to the outside** – with two exceptions, both off until you switch them on:
+  - [Notifications](#notifications): messages go to the targets you added, and nowhere else. To your own devices they travel through the push service of your browser's maker, which cannot read them. If you add Pushover, ntfy or a webhook as a target, that service receives them in readable form.
+  - [Product lookup](#product-lookup): the barcode of a pack hdpantry does not know yet goes to the product database Open Food Facts, to suggest its name.
 - Should a future version be able to contact another service, it will be listed on this page: which address, what for and what is sent.
 
 ## Who the server talks to
@@ -13,10 +13,13 @@ What stays on your server and how your data is stored.
 By default: nobody.
 
 - There is no update check.
-- Nothing is looked up or reported anywhere.
+- Nothing is reported anywhere.
 - No keys of other services are needed.
 
-**Notifications** are the one exception, and only for targets you added yourself under **Settings → Notifications**. The next section lists every address and what is sent there.
+There are two exceptions, both only if you switch them on:
+
+- **Notifications**, and only to targets you added yourself under **Settings → Notifications**. The next section lists every address and what is sent there.
+- **Product lookup** under **Settings → Products** – see [below](#product-lookup).
 
 ## Notifications
 
@@ -140,6 +143,30 @@ It goes to that address and nowhere else; redirects are not followed. Whether it
 
 What the receiving service does with the message, and whether it passes it on, is up to that service. Apprise, for example, forwards it to every service you configured there.
 
+## Product lookup
+
+Off by default. If you switch it on under **Settings → Products**, hdpantry asks [Open Food Facts](https://world.openfoodfacts.org) – a free product database kept by its users – about a barcode it does not know yet. See [[Products]].
+
+**What is sent**
+
+- One request from **your server** – never from your browser – to `world.openfoodfacts.org`.
+- The barcode, and the list of fields hdpantry wants back.
+- A short description of the app, as the database asks every app to send: `hdpantry/<version>` and the project page `https://github.com/dvnkln/hdpantry` – not the address of your server.
+- Like any request on the internet, it reaches Open Food Facts from the address of your server.
+
+Nothing else: no name, no account, nothing about your stock.
+
+**When**
+
+- Only when a barcode is scanned or typed that hdpantry does not know – once per barcode. The answer is kept, also “not known”, so the same barcode is not asked again.
+- hdpantry waits at most 4 seconds for an answer, and follows no redirect to another address.
+
+**What is stored** – the answer, in the database: the name and maker, the description and kinds of the product, whether it is frozen food and its packaging. It is only used to suggest name, kind of food, place and packaging; you can change all of them.
+
+**Who can read it** – Open Food Facts: which barcode was asked, when, and from which address. What they do with it: [Open Food Facts privacy policy](https://world.openfoodfacts.org/privacy).
+
+Switching it off ends it. Barcodes asked before stay answered in the database.
+
 ## What your browser loads
 
 Nothing from other servers.
@@ -176,15 +203,17 @@ In the Docker volume, in the database file `/data/hdpantry.db` – and, if you s
 | **Account** | Your username and your password – the password only as a salted hash (scrypt), never readable. |
 | **Settings** | Language, colour scheme, style of the symbols, vibration when scanning, when something counts as “expires soon”, what you want to be reminded of and when, the backup schedule, and – if you use them – the addresses or the key of your reverse proxy. |
 | **Containers** | The code on each one exactly as it was scanned (or as you typed it) and its size if the code names one. |
+| **Products** | Name, barcode (if any), optional note, kind of food, symbol, packaging and where its packs usually go. Each pack: best before, where it is stored, since when. |
+| **Product lookups** | Only if switched on: what Open Food Facts answered for a barcode (see [Product lookup](#product-lookup)). |
 | **Contents** | Name, kind of food and symbol, optional note and amount, where it is stored, best before, fill level. |
-| **History** | What was in a container before, so it can show its history. |
+| **History** | What was in a container before, and which packs of a product were eaten. |
 | **Corrections** | The kind of food and symbol you chose for a name, so it is suggested that way next time. |
 | **Notification targets** | For a device its address at the push service and the two keys that encrypt messages for it. For Pushover, ntfy and webhooks what you entered, including keys and tokens. |
 | **Logins** | One entry for every browser you are logged in with (see [Login](#login)). |
 
 Good to know:
 
-- Marking something as eaten keeps it in the history. Deleting a container in the settings removes it for good.
+- Marking something as eaten keeps it in the history. Deleting a container or a product in the settings removes it for good.
 - Keys and tokens of notification targets are never shown again in the app, but they are in the database and its backups.
 
 **Codes are read on your device**

@@ -10,7 +10,7 @@ Under **Reminders** you choose how you want to be told:
 | Notify me | What you get | Tapping opens |
 | --- | --- | --- |
 | **Off** | nothing, whatever targets you have | – |
-| **One by one** | a message per content | that container |
+| **One by one** | a message per content – several packs of a product with the same date as one | that container or product |
 | **Together** | one summary a day | your stock |
 
 **From** is the hour of the day from which the messages of that day are sent. The time follows the `TZ` setting in `.env`.

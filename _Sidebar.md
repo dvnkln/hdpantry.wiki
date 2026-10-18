@@ -8,6 +8,7 @@
 
 **Your data**
 
+- [[Products]]
 - [[Shelf life guide values]]
 - [[Notifications]]
 - [[Export and import]]
