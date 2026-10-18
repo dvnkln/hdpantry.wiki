@@ -59,3 +59,4 @@ Only the barcode is sent, from your server. Details: [Privacy and security](Priv
 
 - All products hdpantry knows, also those with nothing in stock.
 - The pencil edits one, the bin deletes it with its packs and history – the next scan of its barcode adds it anew.
+- **Delete all products** removes every product with its packs and history, after typing a confirmation word. Containers stay.

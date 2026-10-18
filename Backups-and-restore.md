@@ -11,14 +11,14 @@ There are two ways to keep a copy, and they do different things:
 
 Under **Settings → Maintenance** the task **Backup** copies the database on a schedule. It is **off by default**.
 
-- The switch at the top right of the card turns it on.
+- The switch in its row turns it on. A tap on the row unfolds the rest.
 - **How often**, **time** (and the weekday for weekly): when the copy is made. Times are in the time zone of the server (`TZ` in `.env`). The small arrow next to “How often” brings back the default schedule.
 - **How many backups to keep:** older ones are deleted automatically.
 - **Run now** makes a backup right away – also while the task is off.
 
 **How it went**
 
-- The card shows when the task last ran, how long it took and when it runs next.
+- The row says when the task runs and when it last ran; unfolded, it also shows how long that took and when it runs next.
 - If a run fails, the reason is shown there, and **Settings → Server** lists it in its overview.
 - If the server was off at the planned time, the backup is made shortly after the next start.
 
