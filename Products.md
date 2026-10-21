@@ -17,8 +17,8 @@ Besides containers, hdpantry keeps **bought packs**: frozen peas, a jar of pickl
 
 **The date**
 
-- Pick month and year, as most packs print it. hdpantry counts it as the last day of that month.
-- If the pack shows the day too, tap **Add the day**.
+- Pick month and year, as most packs print it – the year starts at the current one, and a month already past moves to next year. hdpantry counts it as the last day of that month.
+- If the pack shows the day too, pick it in the first field; “–” means no day.
 - No date at all is fine as well.
 - **Stored since today** is a quiet line below: tap it for packs that have been in the freezer for a while.
 
